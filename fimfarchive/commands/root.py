@@ -26,6 +26,7 @@ from typing import Type
 
 from .base import Command
 from .build import BuildCommand
+from .count import CountCommand
 from .update import UpdateCommand
 
 
@@ -40,6 +41,7 @@ class RootCommand(Command):
     """
     commands: dict[str, Type[Command]] = {
         'build': BuildCommand,
+        'count': CountCommand,
         'update': UpdateCommand,
     }
 
