@@ -22,9 +22,16 @@ Selectors for Fimfarchive.
 #
 
 
+from typing import Callable
+
+from arrow import Arrow
+
 from fimfarchive.exceptions import InvalidStoryError
-from fimfarchive.flavors import UpdateStatus
+from fimfarchive.flavors import Flavor, UpdateStatus
 from fimfarchive.mappers import StoryDateMapper
+from fimfarchive.stories import Story
+
+DateMapper = Callable[[Story], Arrow | None]
 
 
 __all__ = [
@@ -39,16 +46,16 @@ class Selector:
     Picks one of the two supplied stories.
     """
 
-    def __call__(self, old, new):
+    def __call__(self, old: Story | None, new: Story | None) -> Story | None:
         """
-        Returns either the old or the new story.
+        Returns the old, the new, or neither story.
 
         Args:
             old: The currently available story.
             new: The potential replacement story.
 
         Returns:
-            Story: One of the two story objects.
+            Story: One of the two story objects or None.
         """
         raise NotImplementedError()
 
@@ -62,7 +69,7 @@ class UpdateSelector(Selector):
     attempt to fetch data from new stories unless they have changed.
     """
 
-    def __init__(self, date_mapper=None):
+    def __init__(self, date_mapper: DateMapper | None = None) -> None:
         """
         Constructor.
 
@@ -74,7 +81,7 @@ class UpdateSelector(Selector):
         else:
             self.date_mapper = StoryDateMapper()
 
-    def filter_empty(self, story):
+    def filter_empty(self, story: Story | None) -> Story | None:
         """
         Returns the story if it has chapters, otherwise None.
         """
@@ -85,7 +92,7 @@ class UpdateSelector(Selector):
         else:
             return None
 
-    def filter_invalid(self, story):
+    def filter_invalid(self, story: Story) -> Story | None:
         """
         Returns the story if it is valid, otherwise None.
         """
@@ -97,7 +104,7 @@ class UpdateSelector(Selector):
         else:
             return story
 
-    def filter_unchanged(self, old, new):
+    def filter_unchanged(self, old: Story, new: Story) -> Story | None:
         """
         Returns the new story if it has changed, otherwise None.
 
@@ -116,7 +123,7 @@ class UpdateSelector(Selector):
         else:
             return None
 
-    def flavored(self, story, *flavors):
+    def flavored(self, story: Story, *flavors: Flavor) -> Story:
         """
         Returns the story after applying the specified flavors.
         """
@@ -124,7 +131,7 @@ class UpdateSelector(Selector):
 
         return story
 
-    def __call__(self, old, new):
+    def __call__(self, old: Story | None, new: Story | None) -> Story | None:
         old = self.filter_empty(old)
         new = self.filter_empty(new)
         deleted = old and not new
@@ -156,7 +163,7 @@ class RefetchSelector(UpdateSelector):
     Selects the new story if it is available.
     """
 
-    def filter_unchanged(self, old, new):
+    def filter_unchanged(self, old: Story, new: Story) -> Story:
         """
         Returns the new story.
         """

@@ -5,7 +5,7 @@ Selector tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,6 +24,7 @@ Selector tests.
 
 from unittest.mock import patch, Mock, PropertyMock
 
+from arrow import Arrow
 import pytest
 
 from fimfarchive.exceptions import InvalidStoryError
@@ -159,8 +160,8 @@ class TestUpdateSelector:
         new = self.populate(story, 0)
 
         data = {
-            old: 0,
-            new: 1,
+            old: Arrow(2010, 10, 10),
+            new: Arrow(2026, 10, 10),
         }
 
         date_mapper = data.get
