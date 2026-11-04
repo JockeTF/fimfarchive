@@ -38,6 +38,7 @@ VALID_STORY_KEY = 9
 AVATAR_STORY_KEY = 5764
 COVER_STORY_KEY = 444
 PUBLISHED_STORY_KEY = 25739
+HUGE_STORY_KEY = 418151
 
 INVALID_STORY_KEY = 7
 EMPTY_STORY_KEY = 199462
@@ -70,7 +71,7 @@ class Redactor(JayWalker):
         else:
             self.walk(value)
 
-@pytest.mark.xfail()
+
 class TestFimfiction2Fetcher:
     """
     Fimfarchive2Fetcher tests.
@@ -85,6 +86,7 @@ class TestFimfiction2Fetcher:
         token = os.environ.get('FIMFICTION_ACCESS_TOKEN', 'None')
         fetcher = Fimfiction2Fetcher(token, bulk_meta, bulk_data)
 
+        fetcher.requester.bulk.bulk_size = 2
         fetcher.prefetch_meta = False
         fetcher.prefetch_data = False
 
@@ -148,6 +150,11 @@ class TestFimfiction2Fetcher:
         """
         story = self.fetch_valid(fetcher, PUBLISHED_STORY_KEY)
         assert story.meta['date_published'] is None
+
+    def test_valid_huge_story(self, fetcher):
+        story = self.fetch_valid(fetcher, PUBLISHED_STORY_KEY)
+        assert story.meta['num_chapters'] > 500
+        assert story.meta['words'] > 4_000_000
 
     def test_empty_story(self, fetcher):
         """
