@@ -305,7 +305,7 @@ class SingleRequester(Requester):
             raise StorySourceError(f"Unknown error for {key}.") from e
 
     def get_meta(self, key: int) -> ResourceObject:
-        path = f'stories/{key}'
+        path = f'stories/{int(key)}'
         response = self.get(key, path, META_PARAMS)
         return response.resource
 
@@ -315,31 +315,27 @@ class SingleRequester(Requester):
         except StorySourceError:
             return self.get_data_by_chapter(key)
 
-    def get_data_by_story(self, key: int, content=True) -> Iterator[ResourceObject]:
+    def get_data_by_story(self, key: int) -> Iterator[ResourceObject]:
         """
         Fetches the story data all at once.
         """
-        path = f'stories/{key}/chapters'
-        params = DATA_PARAMS
-
-        if not content:
-            params = deepcopy(params)
-            fields = params['fields[chapter]']
-            fields.remove('content_html')
-
-        response = self.get(key, path, params)
+        path = f'stories/{int(key)}/chapters'
+        response = self.get(key, path, DATA_PARAMS)
         return iter(response.resources)
 
-    def get_data_by_chapter(self, key: int, backoff=7) -> Iterator[ResourceObject]:
+    def get_data_by_chapter(self, key: int, delay=7) -> Iterator[ResourceObject]:
         """
         Fetches the story data chapter by chapter.
         """
-        for resource in self.get_data_by_story(key, content=False):
-            path = f"chapters/{resource.id}"
-            logger.warning(f"Chunk: {resource.id}")
+        story = self.get_meta(key)
+
+        for chapter in story.chapters:
+            path = f"chapters/{int(chapter.id)}"
+            progress = chapter['chapter_number'] / story['num_chapters']
+            logger.warning(f"Chunk: {chapter.id} ({progress:.0%})")
             response = self.get(key, path, DATA_PARAMS)
             yield response.resource
-            sleep(backoff)
+            sleep(delay)
 
 
 class BulkRequester(Requester):
