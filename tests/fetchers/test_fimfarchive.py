@@ -187,7 +187,7 @@ class TestFimfarchiveFetcher:
     FimfarchiveFetcher tests.
     """
 
-    @pytest.fixture(scope='class')
+    @pytest.fixture
     def archive(self, data):
         """
         Returns the archive as a byte stream.
