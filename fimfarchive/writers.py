@@ -36,11 +36,11 @@ from fimfarchive.stampers import FlavorStamper, PathStamper
 from fimfarchive.stories import Story
 
 
-__all__ = (
+__all__ = [
     'Writer',
     'DirectoryWriter',
     'FimfarchiveWriter',
-)
+]
 
 
 PathFunc = Callable[[Story], Union[Path, str, None]]

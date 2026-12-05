@@ -5,7 +5,7 @@ Stampers for Fimfarchive.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -31,10 +31,10 @@ from fimfarchive.stories import Story
 from fimfarchive.utils import find_flavor
 
 
-__all__ = (
+__all__ = [
     'Stamper',
     'UpdateStamper',
-)
+]
 
 
 class Stamper:

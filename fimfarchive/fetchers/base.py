@@ -5,7 +5,7 @@ Base fetcher.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -28,9 +28,9 @@ from fimfarchive.flavors import Flavor
 from fimfarchive.stories import Story
 
 
-__all__ = (
+__all__ = [
     'Fetcher',
-)
+]
 
 
 class Fetcher:

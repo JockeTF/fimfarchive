@@ -43,7 +43,7 @@ except ImportError:
     def sync() -> None: ...
 
 
-__all__ = (
+__all__ = [
     'Empty',
     'PersistedDict',
     'ResourceLoader',
@@ -52,7 +52,7 @@ __all__ = (
     'get_path',
     'sync',
     'tqdm',
-)
+]
 
 
 ByteFunc = Callable[[bytes], bytes]

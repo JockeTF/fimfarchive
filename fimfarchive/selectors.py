@@ -5,7 +5,7 @@ Selectors for Fimfarchive.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2025  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -27,11 +27,11 @@ from fimfarchive.flavors import UpdateStatus
 from fimfarchive.mappers import StoryDateMapper
 
 
-__all__ = (
+__all__ = [
     'Selector',
     'RefetchSelector',
     'UpdateSelector',
-)
+]
 
 
 class Selector:

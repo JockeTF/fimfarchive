@@ -45,9 +45,9 @@ from fimfarchive.tasks import UpdateTask
 from .base import Command
 
 
-__all__ = (
+__all__ = [
     'UpdateCommand',
-)
+]
 
 
 ACCESS_TOKEN_KEY = 'FIMFICTION_ACCESS_TOKEN'

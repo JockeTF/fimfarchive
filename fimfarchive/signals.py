@@ -5,7 +5,7 @@ Signals for Fimfarchive.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ Signals for Fimfarchive.
 import blinker
 
 
-__all__ = (
+__all__ = [
     'Signal',
     'SignalBinder',
     'SignalSender',
@@ -34,7 +34,7 @@ __all__ = (
     'find_sources',
     'find_targets',
     'find_matches',
-)
+]
 
 
 class Signal(blinker.Signal):

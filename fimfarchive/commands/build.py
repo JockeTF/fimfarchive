@@ -33,9 +33,9 @@ from fimfarchive.utils import tqdm
 from .base import Command
 
 
-__all__ = (
+__all__ = [
     'BuildCommand',
-)
+]
 
 
 class BuildCommand(Command):

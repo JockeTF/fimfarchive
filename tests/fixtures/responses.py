@@ -38,9 +38,9 @@ from requests_mock import Mocker
 from fimfarchive.utils import JayWalker
 
 
-__all__ = (
+__all__ = [
     'responses',
-)
+]
 
 
 NAMESPACE = 'responses'

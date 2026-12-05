@@ -46,10 +46,10 @@ from fimfarchive.exceptions import (
 from .base import Fetcher
 
 
-__all__ = (
+__all__ = [
     'BetaFormatVerifier',
     'Fimfiction2Fetcher',
-)
+]
 
 
 QueryParams = Dict[str, Set[str]]

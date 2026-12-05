@@ -43,9 +43,9 @@ from fimfarchive.utils import find_compressor
 from .base import Fetcher
 
 
-__all__ = (
+__all__ = [
     'FimfarchiveFetcher',
-)
+]
 
 
 BUFFER_SIZE = 8_000_000

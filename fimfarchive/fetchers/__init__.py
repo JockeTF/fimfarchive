@@ -5,7 +5,7 @@ Story fetchers.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -29,10 +29,10 @@ from .fimfiction import FimfictionFetcher
 from .fimfiction2 import Fimfiction2Fetcher
 
 
-__all__ = (
+__all__ = [
     'Fetcher',
     'DirectoryFetcher',
     'FimfarchiveFetcher',
     'FimfictionFetcher',
     'Fimfiction2Fetcher',
-)
+]

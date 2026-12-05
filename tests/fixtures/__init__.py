@@ -26,10 +26,10 @@ from .common import fetcher, flavor, story, sync
 from .responses import responses
 
 
-__all__ = (
+__all__ = [
     'fetcher',
     'flavor',
     'responses',
     'story',
     'sync',
-)
+]

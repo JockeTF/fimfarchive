@@ -5,7 +5,7 @@ Command base class.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,9 +25,9 @@ Command base class.
 from abc import ABC, abstractmethod
 
 
-__all__ = (
+__all__ = [
     'Command',
-)
+]
 
 
 class Command(ABC):

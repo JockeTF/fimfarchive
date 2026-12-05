@@ -38,9 +38,9 @@ from ..base import Converter
 from ..local_utc import LocalUtcConverter
 
 
-__all__ = (
+__all__ = [
     'JsonFpubConverter',
-)
+]
 
 
 assert __package__ is not None

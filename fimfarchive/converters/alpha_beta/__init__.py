@@ -39,9 +39,9 @@ from fimfarchive.utils import ResourceLoader
 from ..base import Converter
 
 
-__all__ = (
+__all__ = [
     'AlphaBetaConverter',
-)
+]
 
 
 assert __package__ is not None
