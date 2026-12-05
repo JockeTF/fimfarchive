@@ -7,6 +7,7 @@ build:
 
 check: build
 	uv run ruff check
+	uv run ty check
 	uv run mypy
 
 clean:

@@ -111,7 +111,7 @@ class DirectoryWriter(Writer):
         Returns a callable for mapping story to file path.
         """
         if callable(obj):
-            return obj
+            return obj  # ty: ignore[invalid-explicit-return]
         elif isinstance(obj, (Path, str)):
             return StoryPathMapper(obj)
         elif obj is None:

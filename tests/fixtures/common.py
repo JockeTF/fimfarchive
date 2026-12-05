@@ -39,8 +39,8 @@ def fetcher():
     """
     fetcher = Fetcher()
 
-    fetcher.fetch_meta = MagicMock(method='fetch_meta')  # type: ignore
-    fetcher.fetch_data = MagicMock(method='fetch_data')  # type: ignore
+    fetcher.fetch_meta = MagicMock(method='fetch_meta')
+    fetcher.fetch_data = MagicMock(method='fetch_data')
 
     return fetcher
 

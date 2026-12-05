@@ -5,7 +5,7 @@ JSON to FPUB converter for story data.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -42,6 +42,8 @@ __all__ = (
     'JsonFpubConverter',
 )
 
+
+assert __package__ is not None
 
 MIMETYPE = 'application/epub+zip'
 PACKAGE = __package__.rsplit('.', 1)
