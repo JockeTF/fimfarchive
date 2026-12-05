@@ -5,7 +5,7 @@ Mapper tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ Mapper tests.
 import os
 from io import BytesIO
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import patch, MagicMock, PropertyMock
 from zipfile import ZipFile
 
@@ -116,7 +116,7 @@ class TestStoryDateMapper:
         """
         Tests `None` is returned when meta contains no dates.
         """
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             CHAPTERS: [
                 dict(),
                 dict(),

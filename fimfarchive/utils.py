@@ -28,8 +28,8 @@ from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
 from typing import (
-    cast, Any, Callable, Dict, Iterator,
-    Optional, Set, Tuple, Type, TypeVar, Union,
+    cast, Any, Callable, Iterator,
+    Optional, Type, TypeVar, Union,
 )
 
 from tqdm import tqdm as _tqdm
@@ -66,7 +66,7 @@ T = TypeVar('T')
 # Please respect their wishes.
 #
 
-AUTHOR_BLACKLIST: Set[int] = {
+AUTHOR_BLACKLIST: set[int] = {
     33094,
     135140,
     220118,
@@ -76,14 +76,14 @@ AUTHOR_BLACKLIST: Set[int] = {
     296868,
 }
 
-STORY_BLACKLIST: Set[int] = {
+STORY_BLACKLIST: set[int] = {
     316169,
     318201,
     413197,
     499134,
 }
 
-STORY_WHITELIST: Set[int] = set()
+STORY_WHITELIST: set[int] = set()
 
 
 class EmptyMeta(type):
@@ -104,7 +104,7 @@ class Empty(metaclass=EmptyMeta):
         return False
 
 
-class PersistedDict(Dict[str, Any]):
+class PersistedDict(dict[str, Any]):
     """
     Dictionary for simple persistance.
     """
@@ -191,7 +191,7 @@ class JayWalker:
         self.walk(value)
 
 
-def find_compressor() -> Tuple[ByteFunc, ByteFunc]:
+def find_compressor() -> tuple[ByteFunc, ByteFunc]:
     """
     Searches for a fast compression module.
 

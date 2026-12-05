@@ -26,7 +26,7 @@ import json
 from json import JSONDecodeError
 from os import environ
 from pathlib import Path
-from typing import Any, ContextManager, Dict, Iterator, Optional, Union, Type
+from typing import Any, ContextManager, Iterator, Optional, Union, Type
 
 import pytest
 from importlib.resources import as_file, files
@@ -59,11 +59,11 @@ class Recorder(ContextManager['Recorder']):
             path: File to record to.
         """
         self.original = Session.send
-        self.responses: Dict = dict()
+        self.responses: dict = dict()
         self.walker: Optional[JayWalker] = None
         self.path = path
 
-    def __iter__(self) -> Iterator[Dict[str, Any]]:
+    def __iter__(self) -> Iterator[dict[str, Any]]:
         """
         Yields all responses in a JSON-friendly format.
         """

@@ -23,7 +23,7 @@ Build task.
 
 
 from pathlib import Path
-from typing import Iterable, Iterator, Optional, Tuple, Union
+from typing import Iterable, Iterator, Optional, Union
 
 import arrow
 
@@ -87,7 +87,7 @@ class BuildTask:
     def get_extras(
             self,
             directory: Optional[PathArg]
-            ) -> Iterator[Tuple[str, bytes]]:
+            ) -> Iterator[tuple[str, bytes]]:
         """
         Yields extra archive data.
 

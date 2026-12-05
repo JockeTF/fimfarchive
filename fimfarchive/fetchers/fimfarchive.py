@@ -28,8 +28,8 @@ import multiprocessing
 from io import BufferedReader
 from pathlib import Path
 from typing import (
-    cast, Any, Callable, Dict, IO, Iterable,
-    Iterator, Mapping, Optional, Sized, Tuple,
+    cast, Any, Callable, IO, Iterable,
+    Iterator, Mapping, Optional, Sized,
 )
 from zipfile import ZipFile, BadZipFile
 
@@ -53,12 +53,12 @@ PATH = jmes('archive.path || path')
 
 
 compress, decompress = find_compressor()
-serialize = cast(Callable[[Dict[str, Any]], bytes], marshal.dumps)
-deserialize = cast(Callable[[bytes], Dict[str, Any]], marshal.loads)
+serialize = cast(Callable[[dict[str, Any]], bytes], marshal.dumps)
+deserialize = cast(Callable[[bytes], dict[str, Any]], marshal.loads)
 Pool = multiprocessing.get_context('spawn').Pool
 
 
-class Index(Mapping[int, Dict[str, Any]]):
+class Index(Mapping[int, dict[str, Any]]):
     """
     Mapping from story key to meta.
     """
@@ -68,7 +68,7 @@ class Index(Mapping[int, Dict[str, Any]]):
         Closes the index, if necessary.
         """
 
-    def load(self, source: IO[bytes]) -> Iterator[Tuple[int, bytes]]:
+    def load(self, source: IO[bytes]) -> Iterator[tuple[int, bytes]]:
         """
         Yields index items from a byte stream.
 
@@ -94,7 +94,7 @@ class Index(Mapping[int, Dict[str, Any]]):
                     yield key, value
 
     @staticmethod
-    def parse(pair: bytes) -> Tuple[int, bytes]:
+    def parse(pair: bytes) -> tuple[int, bytes]:
         """
         Converts a JSON key-value pair to Marshal.
 
@@ -130,7 +130,7 @@ class MemoryIndex(Index):
     def __init__(self, stream: IO[bytes]) -> None:
         self.data = {k: compress(v) for k, v in self.load(stream)}
 
-    def __getitem__(self, key: int) -> Dict[str, Any]:
+    def __getitem__(self, key: int) -> dict[str, Any]:
         return deserialize(decompress(self.data[key]))
 
     def __contains__(self, item) -> bool:
@@ -171,7 +171,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
         """
         self.archive: ZipFile
         self.index: Index
-        self.paths: Dict[int, str]
+        self.paths: dict[int, str]
         self.is_open: bool = False
 
         try:
@@ -285,7 +285,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
         if hasattr(self, 'paths'):
             self.paths.clear()
 
-    def fetch_meta(self, key: int) -> Dict[str, Any]:
+    def fetch_meta(self, key: int) -> dict[str, Any]:
         key = self.validate(key)
         meta = self.index[key]
         actual = meta.get('id')

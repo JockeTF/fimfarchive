@@ -5,7 +5,7 @@ Common task fixtures.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2020  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,7 +23,6 @@ Common task fixtures.
 
 
 from copy import deepcopy
-from typing import Dict
 
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.converters import Converter
@@ -53,7 +52,7 @@ class DummyFetcher(Fetcher):
         """
         Constructor.
         """
-        self.stories: Dict[int, Story] = dict()
+        self.stories: dict[int, Story] = dict()
 
     def add(self, key, date, flavors=(), data=Empty):
         """

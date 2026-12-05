@@ -5,7 +5,7 @@ JSON to FPUB converter tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ JSON to FPUB converter tests.
 import json
 from copy import deepcopy
 from io import BytesIO
-from typing import Any, Dict, Iterator, List
+from typing import Any, Iterator
 from zipfile import ZipFile
 
 import pytest
@@ -82,7 +82,7 @@ class JsonFpubConverterSampler:
         self.convert = JsonFpubConverter()
         self.redactor = Redactor()
 
-    def sample(self, key: int) -> Dict[str, Any]:
+    def sample(self, key: int) -> dict[str, Any]:
         """
         Generates a sample conversion.
         """
@@ -111,11 +111,11 @@ class JsonFpubConverterSampler:
 
         return story.merge(meta=meta, data=raw_data)
 
-    def extract(self, data: bytes) -> List[Dict[str, Any]]:
+    def extract(self, data: bytes) -> list[dict[str, Any]]:
         """
         Lists the contents of a ZIP-file.
         """
-        output: List[Dict[str, Any]] = []
+        output: list[dict[str, Any]] = []
         zobj = ZipFile(BytesIO(data))
 
         for info in zobj.infolist():
@@ -126,7 +126,7 @@ class JsonFpubConverterSampler:
 
         return output
 
-    def __iter__(self) -> Iterator[Dict[str, Any]]:
+    def __iter__(self) -> Iterator[dict[str, Any]]:
         """
         Yields all samples.
         """

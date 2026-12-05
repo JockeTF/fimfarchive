@@ -24,7 +24,7 @@ JSON to FPUB converter for story data.
 
 import json
 from io import BytesIO
-from typing import Any, Dict, Iterator, Tuple
+from typing import Any, Iterator
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 from jinja2 import Environment, PackageLoader
@@ -69,7 +69,7 @@ class StoryRenderer:
         self.verify_meta = BetaFormatVerifier.from_meta_params()
         self.verify_data = BetaFormatVerifier.from_data_params()
 
-    def fix_authors_note_position(self, data: Dict[str, Any]) -> None:
+    def fix_authors_note_position(self, data: dict[str, Any]) -> None:
         """
         Clears author's note position if author's note is missing.
         """
@@ -78,7 +78,7 @@ class StoryRenderer:
         if not authors_note or len(authors_note.strip()) < 10:
             data['authors_note_position'] = None
 
-    def fix_local_href_attributes(self, data: Dict[str, Any]) -> None:
+    def fix_local_href_attributes(self, data: dict[str, Any]) -> None:
         """
         Replaces local href attributes with global ones.
         """
@@ -88,7 +88,7 @@ class StoryRenderer:
         for key in ('authors_note_html', 'content_html'):
             data[key] = data[key].replace(source, target)
 
-    def fix_local_src_attributes(self, data: Dict[str, Any]) -> None:
+    def fix_local_src_attributes(self, data: dict[str, Any]) -> None:
         """
         Replaces local src attributes with global ones.
         """
@@ -105,7 +105,7 @@ class StoryRenderer:
         if expected != actual:
             raise ValueError(f"Expected index {expected}, was {actual}.")
 
-    def iter_chapters(self, story: Story) -> Iterator[Dict[str, Any]]:
+    def iter_chapters(self, story: Story) -> Iterator[dict[str, Any]]:
         """
         Yields chapter meta and data, combined into one.
         """
@@ -124,7 +124,7 @@ class StoryRenderer:
 
             yield {**data, **meta}
 
-    def iter_content(self, story: Story) -> Iterator[Tuple[str, str]]:
+    def iter_content(self, story: Story) -> Iterator[tuple[str, str]]:
         """
         Yields EPUB file paths and content for a story.
         """

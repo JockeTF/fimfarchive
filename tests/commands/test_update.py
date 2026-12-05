@@ -5,7 +5,7 @@ Update command tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ Update command tests.
 
 
 from textwrap import dedent
-from typing import Any, Dict, Set
+from typing import Any
 
 from fimfarchive.flavors import Flavor, MetaPurity, UpdateStatus
 from fimfarchive.commands.update import StoryFormatter
@@ -47,8 +47,8 @@ class TestStoryFormatter():
         """
         Tests story formatting with empty meta.
         """
-        flavors: Set[Flavor] = set()
-        meta: Dict[str, Any] = dict()
+        flavors: set[Flavor] = set()
+        meta: dict[str, Any] = dict()
 
         expected = """
             Title: None
@@ -69,11 +69,11 @@ class TestStoryFormatter():
         """
         Tests story formatting with old-style meta.
         """
-        flavors: Set[Flavor] = {
+        flavors: set[Flavor] = {
             UpdateStatus.CREATED,
         }
 
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             'title': 'A',
             'author': {
                 'name': 'B'
@@ -106,11 +106,11 @@ class TestStoryFormatter():
         """
         Tests story formatting with new-style meta.
         """
-        flavors: Set[Flavor] = {
+        flavors: set[Flavor] = {
             UpdateStatus.CREATED,
         }
 
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             'title': 'A',
             'author': {
                 'name': 'B'
@@ -144,11 +144,11 @@ class TestStoryFormatter():
         """
         Tests story formatting with some edge cases.
         """
-        flavors: Set[Flavor] = {
+        flavors: set[Flavor] = {
             MetaPurity.DIRTY,
         }
 
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             'title': None,
             'author': {},
             'status': {},

@@ -25,7 +25,7 @@ Writers for Fimfarchive.
 import json
 from copy import deepcopy
 from pathlib import Path
-from typing import Callable, Iterable, Tuple, Union
+from typing import Callable, Iterable, Union
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 from fimfarchive import utils
@@ -220,7 +220,7 @@ class FimfarchiveWriter(Writer):
     def __init__(
             self,
             path: Union[Path, str],
-            extras: Iterable[Tuple[str, bytes]] = (),
+            extras: Iterable[tuple[str, bytes]] = (),
             ) -> None:
         """
         Constructor.

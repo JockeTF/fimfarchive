@@ -5,7 +5,7 @@ Stamper tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,7 +23,6 @@ Stamper tests.
 
 
 from unittest.mock import patch
-from typing import Dict
 
 import arrow
 import pytest
@@ -62,7 +61,7 @@ class TestStamper:
         Tests archive dict is kept if it exists.
         """
         meta = story.meta
-        original: Dict = dict()
+        original: dict = dict()
         meta['archive'] = original
         archive = stamper.get_archive(story)
 

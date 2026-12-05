@@ -26,7 +26,7 @@ import json
 from abc import ABC, abstractmethod
 from collections import OrderedDict, defaultdict
 from copy import deepcopy
-from typing import Any, Dict, Iterator, Optional, Set
+from typing import Any, Iterator, Optional
 from urllib.parse import urlencode
 
 from jsonapi_client import Filter, Session
@@ -52,7 +52,7 @@ __all__ = [
 ]
 
 
-QueryParams = Dict[str, Set[str]]
+QueryParams = dict[str, set[str]]
 
 
 ROOT = 'root'
@@ -182,7 +182,7 @@ class ApiClient:
         Returns:
             A jsonapi filter matching the parameters.
         """
-        joined: Dict[str, str] = OrderedDict()
+        joined: dict[str, str] = OrderedDict()
 
         for key, value in sorted(params.items()):
             joined[key] = ','.join(sorted(value))
@@ -315,7 +315,7 @@ class BulkRequester(Requester):
     Requests stories in bulk.
     """
     response: Optional[Document]
-    resources: Dict[int, Optional[ResourceObject]]
+    resources: dict[int, Optional[ResourceObject]]
 
     def __init__(
             self,
@@ -474,7 +474,7 @@ class Documentifier:
     Converts a resource into a dictionary.
     """
 
-    def merge(self, target: Dict, source: Dict) -> None:
+    def merge(self, target: dict, source: dict) -> None:
         """
         Copies items from source into target.
 
@@ -486,7 +486,7 @@ class Documentifier:
             assert key not in target
             target[key] = value
 
-    def flatten(self, resource: ResourceObject) -> Dict[str, Any]:
+    def flatten(self, resource: ResourceObject) -> dict[str, Any]:
         """
         Flattens the resource into a dictionary.
 
@@ -496,7 +496,7 @@ class Documentifier:
         Returns:
             A dictionary representation.
         """
-        document: Dict[str, Any] = {
+        document: dict[str, Any] = {
             'id': int(resource.id),
         }
 
@@ -505,7 +505,7 @@ class Documentifier:
 
         return document
 
-    def __call__(self, resource: ResourceObject) -> Dict[str, Any]:
+    def __call__(self, resource: ResourceObject) -> dict[str, Any]:
         """
         Applies the documentifier.
 
@@ -533,7 +533,7 @@ class MetaDocumentifier(Documentifier):
         'authors_note_position',
     )
 
-    def fill_keys(self, meta: Dict[str, Any]) -> None:
+    def fill_keys(self, meta: dict[str, Any]) -> None:
         """
         Fills keys that may be left out by Fimfiction.
 
@@ -544,7 +544,7 @@ class MetaDocumentifier(Documentifier):
             if key not in meta:
                 meta[key] = None
 
-    def remove_data(self, meta: Dict[str, Any]) -> None:
+    def remove_data(self, meta: dict[str, Any]) -> None:
         """
         Removes keys that may be left in by the bulk fetcher.
 
@@ -556,7 +556,7 @@ class MetaDocumentifier(Documentifier):
                 if key in chapter:
                     del chapter[key]
 
-    def __call__(self, resource: ResourceObject) -> Dict[str, Any]:
+    def __call__(self, resource: ResourceObject) -> dict[str, Any]:
         meta = self.flatten(resource)
 
         assert AUTHOR not in meta
@@ -592,20 +592,20 @@ class BetaFormatVerifier:
     Verifies that required keys are present in a dictionary.
     """
 
-    def __init__(self, requirements: Dict[str, Set[str]]) -> None:
+    def __init__(self, requirements: dict[str, set[str]]) -> None:
         """
         Constructor.
 
         Args:
             requirements: Specifies the required keys.
         """
-        self.requirements: Dict[str, Set[str]] = requirements
+        self.requirements: dict[str, set[str]] = requirements
 
     @classmethod
     def from_params(
             cls,
             params: QueryParams,
-            mapping: Dict[str, str],
+            mapping: dict[str, str],
             ) -> 'BetaFormatVerifier':
         """
         Constructor, using query parameters.
@@ -645,7 +645,7 @@ class BetaFormatVerifier:
             ROOT: 'chapter',
         })
 
-    def check(self, key: str, required: Set[str], data: Any) -> None:
+    def check(self, key: str, required: set[str], data: Any) -> None:
         """
         Checks dictionaries against a set of required keys.
 
@@ -666,7 +666,7 @@ class BetaFormatVerifier:
                 message = f"Missing from {key}: {missing}"
                 raise StorySourceError(message)
 
-    def __call__(self, data: Dict[str, Any]) -> None:
+    def __call__(self, data: dict[str, Any]) -> None:
         """
         Applies the verifier to a dictionary.
 
@@ -713,7 +713,7 @@ class Fimfiction2Fetcher(Fetcher):
         self.verify_chapter = BetaFormatVerifier.from_data_params()
         self.requester = RoutedRequester(client, bulk_meta, bulk_data)
 
-    def fetch_meta(self, key: int) -> Dict[str, Any]:
+    def fetch_meta(self, key: int) -> dict[str, Any]:
         resource = self.requester.get_meta(int(key))
         meta = self.extract_meta(resource)
         self.verify_meta(meta)

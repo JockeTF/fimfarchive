@@ -5,7 +5,7 @@ Directory fetcher tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ Directory fetcher tests.
 import json
 import pytest
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 from unittest.mock import patch
 
 from fimfarchive.exceptions import InvalidStoryError
@@ -43,7 +43,7 @@ class TestDirectoryFetcher:
     DirectoryFetcher tests.
     """
 
-    def make_meta(self, key: int) -> Dict[str, Any]:
+    def make_meta(self, key: int) -> dict[str, Any]:
         """
         Returns generated story meta for the key.
         """

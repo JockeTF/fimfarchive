@@ -5,7 +5,7 @@ Alpha to beta converter tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ Alpha to beta converter tests.
 
 import json
 from copy import deepcopy
-from typing import Any, Dict
+from typing import Any
 
 import arrow
 import pytest
@@ -33,7 +33,7 @@ from fimfarchive.converters import AlphaBetaConverter
 from fimfarchive.flavors import MetaFormat
 
 
-def to_null(data: Dict[str, Any], *keys: str) -> None:
+def to_null(data: dict[str, Any], *keys: str) -> None:
     """
     Nulls the requested keys.
     """
@@ -41,7 +41,7 @@ def to_null(data: Dict[str, Any], *keys: str) -> None:
         data[key] = None
 
 
-def to_utc(data: Dict[str, Any], *keys: str) -> None:
+def to_utc(data: dict[str, Any], *keys: str) -> None:
     """
     Converts the requested keys to UTC time strings.
     """

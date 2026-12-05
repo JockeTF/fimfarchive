@@ -25,7 +25,7 @@ Directory fetcher.
 import json
 from itertools import chain
 from pathlib import Path
-from typing import Any, Dict, Iterable, Iterator, Optional, Set, Sized, Union
+from typing import Any, Iterable, Iterator, Optional, Sized, Union
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
 from fimfarchive.flavors import Flavor
@@ -94,7 +94,7 @@ class DirectoryFetcher(Iterable[Story], Sized, Fetcher):
 
             yield int(item.name)
 
-    def list_keys(self) -> Set[int]:
+    def list_keys(self) -> set[int]:
         """
         Lists all available story keys.
 
@@ -155,7 +155,7 @@ class DirectoryFetcher(Iterable[Story], Sized, Fetcher):
 
         return raw
 
-    def fetch_meta(self, key: int) -> Dict[str, Any]:
+    def fetch_meta(self, key: int) -> dict[str, Any]:
         if self.meta_path is None:
             raise StorySourceError("Meta path is undefined.")
 

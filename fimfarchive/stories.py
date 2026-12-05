@@ -22,7 +22,7 @@ Stories for Fimfarchive.
 #
 
 
-from typing import TYPE_CHECKING, Any, Dict, Iterable, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, Optional, TypeVar
 
 from fimfarchive.exceptions import StorySourceError
 
@@ -49,7 +49,7 @@ class Story:
             self,
             key: int,
             fetcher: Optional[Fetcher] = None,
-            meta: Optional[Dict[str, Any]] = None,
+            meta: Optional[dict[str, Any]] = None,
             data: Optional[bytes] = None,
             flavors: Iterable[Flavor] = (),
             ) -> None:
@@ -87,7 +87,7 @@ class Story:
         return self._meta is not None
 
     @property
-    def meta(self) -> Dict[str, Any]:
+    def meta(self) -> dict[str, Any]:
         """
         Returns the story meta.
 

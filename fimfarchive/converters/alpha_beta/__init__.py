@@ -24,7 +24,7 @@ Alpha to beta converter for story meta.
 
 import json
 from copy import deepcopy
-from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
+from typing import Any, Iterable, Iterator, Optional
 from urllib.parse import quote_plus as urlquote
 
 import arrow
@@ -53,15 +53,15 @@ TAGS = json.loads(load('tags.json'))
 EPOCH = arrow.get(0).isoformat()
 
 
-class Handler(Iterable[Tuple[str, Any]]):
+class Handler(Iterable[tuple[str, Any]]):
     """
     Maps story meta to another style.
     """
     attrs: Iterable[str] = tuple()
-    static: Dict[str, Any] = dict()
-    paths: Dict[str, ParsedResult] = dict()
+    static: dict[str, Any] = dict()
+    paths: dict[str, ParsedResult] = dict()
 
-    def __init__(self, meta: Dict[str, Any]) -> None:
+    def __init__(self, meta: dict[str, Any]) -> None:
         """
         Constructor.
 
@@ -84,7 +84,7 @@ class Handler(Iterable[Tuple[str, Any]]):
 
         return self.meta.get(key)
 
-    def __iter__(self) -> Iterator[Tuple[str, Any]]:
+    def __iter__(self) -> Iterator[tuple[str, Any]]:
         """
         Yields all story meta items.
         """
@@ -167,7 +167,7 @@ class ChapterHandler(Handler):
         'num_words': jmes('words'),
     }
 
-    def __init__(self, meta: Dict[str, Any], index: int) -> None:
+    def __init__(self, meta: dict[str, Any], index: int) -> None:
         """
         Constructor.
 
@@ -241,18 +241,18 @@ class RootHandler(Handler):
     }
 
     @property
-    def archive(self) -> Dict[str, Any]:
+    def archive(self) -> dict[str, Any]:
         handler = ArchiveHandler(self.meta)
         return dict(iter(handler))
 
     @property
-    def author(self) -> Dict[str, Any]:
+    def author(self) -> dict[str, Any]:
         author = self.meta.get('author') or dict()
         handler = AuthorHandler(author)
         return dict(iter(handler))
 
     @property
-    def chapters(self) -> List[Dict[str, Any]]:
+    def chapters(self) -> list[dict[str, Any]]:
         items = enumerate(self.meta.get('chapters') or list())
         handlers = (ChapterHandler(c, i) for i, c in items)
         return [dict(iter(handler)) for handler in handlers]
@@ -272,7 +272,7 @@ class RootHandler(Handler):
         return rating and rating.strip().lower()
 
     @property
-    def cover_image(self) -> Optional[Dict[str, Any]]:
+    def cover_image(self) -> Optional[dict[str, Any]]:
         image = self.meta.get('image')
 
         if image is None:
@@ -321,7 +321,7 @@ class RootHandler(Handler):
             return 50
 
     @property
-    def tags(self) -> List[Dict[str, Any]]:
+    def tags(self) -> list[dict[str, Any]]:
         cats = self.meta.get('categories') or dict()
         tags = [TAGS[k] for k, v in cats.items() if v]
         return deepcopy(tags)

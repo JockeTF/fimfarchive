@@ -5,7 +5,7 @@ Fimfarchive fetcher tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ Fimfarchive fetcher tests.
 
 import json
 from io import BytesIO
-from typing import Any, Dict, List
+from typing import Any
 from unittest.mock import patch, MagicMock
 from zipfile import ZipFile
 
@@ -95,7 +95,7 @@ class FimfarchiveFetcherSampler:
         return story
 
     @property
-    def files(self) -> List[Dict[str, str]]:
+    def files(self) -> list[dict[str, str]]:
         """
         Returns a list of story data files.
         """
@@ -110,7 +110,7 @@ class FimfarchiveFetcherSampler:
         return files
 
     @property
-    def about(self) -> Dict[str, str]:
+    def about(self) -> dict[str, str]:
         """
         Returns the about file dictionary.
         """
@@ -124,7 +124,7 @@ class FimfarchiveFetcherSampler:
         }
 
     @property
-    def index(self) -> Dict[int, Any]:
+    def index(self) -> dict[int, Any]:
         """
         Returns the index file dictionary.
         """
@@ -134,7 +134,7 @@ class FimfarchiveFetcherSampler:
         }
 
     @property
-    def archive(self) -> Dict[str, Any]:
+    def archive(self) -> dict[str, Any]:
         """
         Returns all the sample content.
         """
@@ -156,7 +156,7 @@ class FimfarchiveFetcherSampler:
         )
 
 
-def serialize(obj: Dict) -> str:
+def serialize(obj: dict) -> str:
     """
     Serializes into JSON readable by the fetcher.
     """

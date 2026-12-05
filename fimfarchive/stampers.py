@@ -22,7 +22,7 @@ Stampers for Fimfarchive.
 #
 
 
-from typing import Any, Callable, Dict, Optional, Set
+from typing import Any, Callable, Optional
 
 import arrow
 
@@ -42,7 +42,7 @@ class Stamper:
     Adds archive-related information to stories.
     """
 
-    def get_archive(self, story: Story) -> Dict[str, Any]:
+    def get_archive(self, story: Story) -> dict[str, Any]:
         """
         Finds or creates an archive dict.
 
@@ -73,7 +73,7 @@ class UpdateStamper(Stamper):
     """
     Adds modification dates to stories.
     """
-    spec: Dict[str, Set[UpdateStatus]] = {
+    spec: dict[str, set[UpdateStatus]] = {
         'date_created': {
             UpdateStatus.CREATED,
         },

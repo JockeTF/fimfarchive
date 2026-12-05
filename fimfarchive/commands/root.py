@@ -22,7 +22,7 @@ Root command.
 #
 
 
-from typing import Dict, Type
+from typing import Type
 
 from .base import Command
 from .build import BuildCommand
@@ -38,7 +38,7 @@ class RootCommand(Command):
     """
     The main application command.
     """
-    commands: Dict[str, Type[Command]] = {
+    commands: dict[str, Type[Command]] = {
         'build': BuildCommand,
         'update': UpdateCommand,
     }

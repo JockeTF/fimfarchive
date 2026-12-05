@@ -27,7 +27,7 @@ from abc import abstractmethod
 from html import unescape
 from io import BytesIO
 from pathlib import Path
-from typing import Dict, Generic, Optional, Set, TypeVar, Union
+from typing import Generic, Optional, TypeVar, Union
 from zipfile import ZipFile
 
 from arrow import api as arrow, Arrow
@@ -233,7 +233,7 @@ class StorySlugMapper(Mapper[str]):
 
         return 'data'
 
-    def generate(self, story: Story) -> Dict[str, Union[int, str]]:
+    def generate(self, story: Story) -> dict[str, Union[int, str]]:
         """
         Returns the parts of a path.
 
@@ -278,7 +278,7 @@ class MetaFormatMapper(Mapper[Optional[MetaFormat]]):
     """
     Guesses the meta format of stories.
     """
-    spec: Dict[MetaFormat, Set[str]] = {
+    spec: dict[MetaFormat, set[str]] = {
         MetaFormat.ALPHA: {'likes', 'dislikes', 'words'},
         MetaFormat.BETA: {'num_likes', 'num_dislikes', 'num_words'},
     }
@@ -303,12 +303,12 @@ class DataFormatMapper(Mapper[Optional[DataFormat]]):
     """
     Guesses the data format of stories.
     """
-    spec: Dict[DataFormat, Set[str]] = {
+    spec: dict[DataFormat, set[str]] = {
         DataFormat.EPUB: {'content.opf', 'mimetype', 'toc.ncx'},
         DataFormat.FPUB: {'book.ncx', 'book.opf', 'mimetype'},
     }
 
-    zip_magic: Set[bytes] = {
+    zip_magic: set[bytes] = {
         b'PK\x03\x04',
         b'PK\x05\x06',
         b'PK\x07\x08',
