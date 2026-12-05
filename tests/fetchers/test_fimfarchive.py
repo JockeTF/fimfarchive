@@ -187,7 +187,7 @@ class TestFimfarchiveFetcher:
     FimfarchiveFetcher tests.
     """
 
-    @pytest.fixture(scope='module')
+    @pytest.fixture(scope='class')
     def archive(self, data):
         """
         Returns the archive as a byte stream.
@@ -215,7 +215,7 @@ class TestFimfarchiveFetcher:
         with patch.object(fimfarchive, 'Pool', PoolMock) as mock:
             yield mock
 
-    @pytest.fixture()
+    @pytest.fixture
     def fetcher(self, archive, pool):
         """
         Returns the fetcher instance to test.
