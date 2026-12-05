@@ -53,10 +53,10 @@ class Flavor(Enum):
         """
         Custom representation for instances.
         """
-        return "<flavor '{}.{}'>".format(
-            type(self).__name__,
-            getattr(self, 'name', None),
-        )
+        flavor = type(self).__name__
+        choice = getattr(self, 'name', None)
+
+        return f"<flavor '{flavor}.{choice}'>"
 
 
 class StorySource(Flavor):

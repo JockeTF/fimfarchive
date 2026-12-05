@@ -75,10 +75,8 @@ class FimfictionFetcher(Fetcher):
             raise InvalidStoryError("Access to resource was denied.")
 
         if not response.ok:
-            raise StorySourceError(
-                "Server responded with HTTP {} {}."
-                .format(response.status_code, response.reason)
-            )
+            status = f"HTTP {response.status_code} {response.reason}"
+            raise StorySourceError(f"Server responded with {status}.")
 
         return response
 

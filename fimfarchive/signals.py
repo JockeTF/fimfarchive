@@ -59,13 +59,10 @@ class Signal(blinker.Signal):
         """
         Raises an error regarding unbound signals.
         """
-        raise ValueError(
-            "Unbound signal. Forgot {}'s initializer?"
-            .format(type(SignalSender).__name__)
-        )
+        raise ValueError("Unbound signal. Forgot sender's initializer?")
 
     def __repr__(self):
-        return "<signal ({})>".format(', '.join(self.spec))
+        return f"<signal {self.spec!r}>"
 
     def send(self, *args, **kwargs):
         """
@@ -79,21 +76,19 @@ class Signal(blinker.Signal):
             A list of 2-tuples. Each tuple contains the
             signal's receiver and its returned values.
         """
+        limit = len(self.spec)
+        count = len(args)
 
-        if len(self.spec) < len(args):
+        if limit < count:
             raise ValueError(
-                "Expected at most {} arguments, got {}."
-                .format(len(self.spec), len(args))
+                f"Expected at most {limit} arguments, got {count}."
             )
 
         data = {self.spec[i]: v for i, v in enumerate(args)}
         duplicates = set(data.keys()).intersection(kwargs.keys())
 
         if duplicates:
-            raise ValueError(
-                "Got duplicate values for: '{}'"
-                .format("', '".join(duplicates))
-            )
+            raise ValueError(f"Got duplicate values for: {duplicates!r}")
 
         data.update(kwargs)
         sender = data.pop('sender', None)
@@ -124,7 +119,7 @@ class SignalBinder:
         return getattr(self.signal, attr)
 
     def __repr__(self):
-        return "<bound {} of {}>".format(self.signal, self.sender)
+        return f"<bound {self.signal} of {self.sender}>"
 
 
 class SignalSender:

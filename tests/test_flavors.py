@@ -5,7 +5,7 @@ Flavor tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -88,7 +88,5 @@ class TestFlavor:
             A = ()
             B = ()
 
-        template = "<flavor 'MyFlavor.{}'>"
-
-        assert repr(MyFlavor.A) == template.format('A')
-        assert repr(MyFlavor.B) == template.format('B')
+        assert repr(MyFlavor.A) == "<flavor 'MyFlavor.A'>"
+        assert repr(MyFlavor.B) == "<flavor 'MyFlavor.B'>"
