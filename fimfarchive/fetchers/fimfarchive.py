@@ -5,7 +5,7 @@ Fimfarchive fetcher.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -26,9 +26,10 @@ import json
 import marshal
 import multiprocessing
 from io import BufferedReader
+from pathlib import Path
 from typing import (
-    cast, Any, Callable, Dict, IO, Iterable, Iterator,
-    Mapping, Optional, Sized, Tuple, Union,
+    cast, Any, Callable, Dict, IO, Iterable,
+    Iterator, Mapping, Optional, Sized, Tuple,
 )
 from zipfile import ZipFile, BadZipFile
 
@@ -158,7 +159,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
         MetaPurity.CLEAN,
     ))
 
-    def __init__(self, source: Union[str, IO[bytes]]) -> None:
+    def __init__(self, source: str | Path | IO[bytes]) -> None:
         """
         Constructor.
 
@@ -179,7 +180,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
             self.close()
             raise
 
-    def initialize(self, source: Union[str, IO[bytes]]) -> None:
+    def initialize(self, source: str | Path | IO[bytes]) -> None:
         """
         Internal initialization method.
 

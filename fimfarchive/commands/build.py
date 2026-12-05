@@ -5,7 +5,7 @@ Build command.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2020  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -22,7 +22,8 @@ Build command.
 #
 
 
-from argparse import ArgumentParser, Namespace, FileType
+from argparse import ArgumentParser, Namespace
+from pathlib import Path
 
 from fimfarchive.fetchers import DirectoryFetcher, FimfarchiveFetcher
 from fimfarchive.flavors import DataFormat
@@ -55,7 +56,7 @@ class BuildCommand(Command):
         parser.add_argument(
             '--archive',
             help="previous version of the archive",
-            type=FileType('rb'),
+            type=Path,
             required=True,
             metavar='PATH',
         )
@@ -93,9 +94,10 @@ class BuildCommand(Command):
         Args:
             opts: Parsed command line arguments.
         """
-        fimfarchive = FimfarchiveFetcher(
-            source=opts.archive,
-        )
+        if opts.archive.is_file():
+            fimfarchive = FimfarchiveFetcher(opts.archive)
+        else:
+            exit(f"No such file: {opts.archive}")
 
         directory = DirectoryFetcher(
             meta_path=opts.meta,

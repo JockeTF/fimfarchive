@@ -5,7 +5,7 @@ Update command.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,9 +24,10 @@ Update command.
 
 import os
 import traceback
-from argparse import ArgumentParser, Namespace, FileType
+from argparse import ArgumentParser, Namespace
 from functools import partial
 from os.path import basename
+from pathlib import Path
 from typing import Any, Iterable, Iterator, Optional
 
 import arrow
@@ -219,7 +220,7 @@ class UpdateCommand(Command):
         parser.add_argument(
             '--archive',
             help="previous version of the archive",
-            type=FileType('rb'),
+            type=Path,
             required=True,
             metavar='PATH',
         )
@@ -262,7 +263,10 @@ class UpdateCommand(Command):
         print(f"Fetcher: {type(fimfiction).__name__}")
         print(f"Selector: {type(selector).__name__}")
 
-        fimfarchive = FimfarchiveFetcher(opts.archive)
+        if opts.archive.is_file():
+            fimfarchive = FimfarchiveFetcher(opts.archive)
+        else:
+            exit(f"No such file: {opts.archive}")
 
         return UpdateTask(
             fimfarchive=fimfarchive,
