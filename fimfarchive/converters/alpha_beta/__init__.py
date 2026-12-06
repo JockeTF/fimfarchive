@@ -24,7 +24,7 @@ Alpha to beta converter for story meta.
 
 import json
 from copy import deepcopy
-from typing import Any, Iterable, Iterator, Optional
+from typing import Any, Iterable, Iterator
 from urllib.parse import quote_plus as urlquote
 
 import arrow
@@ -179,7 +179,7 @@ class ChapterHandler(Handler):
         self.chapter_number = int(index) + 1
 
     @property
-    def date_modified(self) -> Optional[str]:
+    def date_modified(self) -> str | None:
         timestamp = self.meta.get('date_modified')
 
         if timestamp is None:
@@ -258,7 +258,7 @@ class RootHandler(Handler):
         return [dict(iter(handler)) for handler in handlers]
 
     @property
-    def completion_status(self) -> Optional[str]:
+    def completion_status(self) -> str | None:
         status = self.meta.get('status')
 
         if status == 'On Hiatus':
@@ -267,12 +267,12 @@ class RootHandler(Handler):
         return status and status.strip().lower()
 
     @property
-    def content_rating(self) -> Optional[str]:
+    def content_rating(self) -> str | None:
         rating = self.meta.get('content_rating_text')
         return rating and rating.strip().lower()
 
     @property
-    def cover_image(self) -> Optional[dict[str, Any]]:
+    def cover_image(self) -> dict[str, Any] | None:
         image = self.meta.get('image')
 
         if image is None:
@@ -289,7 +289,7 @@ class RootHandler(Handler):
         }
 
     @property
-    def date_updated(self) -> Optional[str]:
+    def date_updated(self) -> str | None:
         timestamp = self.meta.get('date_modified')
 
         if timestamp is None:
@@ -298,7 +298,7 @@ class RootHandler(Handler):
         return arrow.get(timestamp).isoformat()
 
     @property
-    def description_html(self) -> Optional[str]:
+    def description_html(self) -> str | None:
         desc = self.meta.get('description')
 
         if desc is None:
@@ -308,7 +308,7 @@ class RootHandler(Handler):
         return f'<p>{html.strip()}</p>'
 
     @property
-    def rating(self) -> Optional[int]:
+    def rating(self) -> int | None:
         likes = self.num_likes
         dislikes = self.num_dislikes
 

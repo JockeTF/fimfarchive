@@ -27,10 +27,7 @@ import marshal
 import multiprocessing
 from io import BufferedReader
 from pathlib import Path
-from typing import (
-    cast, Any, Callable, IO, Iterable,
-    Iterator, Mapping, Optional, Sized,
-)
+from typing import cast, Any, Callable, IO, Iterable, Iterator, Mapping, Sized
 from zipfile import ZipFile, BadZipFile
 
 from jmespath import compile as jmes
@@ -245,7 +242,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
 
         return key
 
-    def fetch_path(self, key: int) -> Optional[str]:
+    def fetch_path(self, key: int) -> str | None:
         """
         Fetches the archive path of a story.
 

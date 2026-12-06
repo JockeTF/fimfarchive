@@ -28,7 +28,7 @@ from argparse import ArgumentParser, Namespace
 from functools import partial
 from os.path import basename
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Optional
+from typing import Any, Iterable, Iterator
 
 import arrow
 from jmespath import compile as jmes
@@ -116,7 +116,7 @@ class StoryFormatter(Iterable[str]):
         return '\n'.join(self)
 
     @property
-    def approval(self) -> Optional[str]:
+    def approval(self) -> str | None:
         """
         Returns the likes to dislikes ratio, or None.
         """
@@ -133,7 +133,7 @@ class StoryFormatter(Iterable[str]):
             return f"{ratio:.0%}"
 
     @property
-    def chapters(self) -> Optional[int]:
+    def chapters(self) -> int | None:
         """
         Returns the number of chapters, or None.
         """
@@ -146,7 +146,7 @@ class StoryFormatter(Iterable[str]):
         return len(chapters)
 
     @property
-    def action(self) -> Optional[str]:
+    def action(self) -> str | None:
         """
         Returns the `UpdateStatus` name, or None.
         """

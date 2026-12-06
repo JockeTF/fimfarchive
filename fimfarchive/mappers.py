@@ -27,7 +27,7 @@ from abc import abstractmethod
 from html import unescape
 from io import BytesIO
 from pathlib import Path
-from typing import Generic, Optional, TypeVar
+from typing import Generic, TypeVar
 from zipfile import ZipFile
 
 from arrow import api as arrow, Arrow
@@ -82,12 +82,12 @@ class StaticMapper(Mapper[T]):
         return self.value
 
 
-class StoryDateMapper(Mapper[Optional[Arrow]]):
+class StoryDateMapper(Mapper[Arrow | None]):
     """
     Returns the latest timestamp in a story, or None.
     """
 
-    def __call__(self, story: Story) -> Optional[Arrow]:
+    def __call__(self, story: Story) -> Arrow | None:
         try:
             meta = getattr(story, 'meta', None)
         except InvalidStoryError:
@@ -134,7 +134,7 @@ class StorySlugMapper(Mapper[str]):
     Returns a slug-based file path for a story.
     """
 
-    def __init__(self, template: Optional[str] = None) -> None:
+    def __init__(self, template: str | None = None) -> None:
         """
         Constructor.
 
@@ -179,7 +179,7 @@ class StorySlugMapper(Mapper[str]):
 
         return slug.lower()
 
-    def join(self, key: int, slug: Optional[str]) -> str:
+    def join(self, key: int, slug: str | None) -> str:
         """
         Appends a key to a slug.
 
@@ -274,7 +274,7 @@ class StorySlugMapper(Mapper[str]):
         return path
 
 
-class MetaFormatMapper(Mapper[Optional[MetaFormat]]):
+class MetaFormatMapper(Mapper[MetaFormat | None]):
     """
     Guesses the meta format of stories.
     """
@@ -283,7 +283,7 @@ class MetaFormatMapper(Mapper[Optional[MetaFormat]]):
         MetaFormat.BETA: {'num_likes', 'num_dislikes', 'num_words'},
     }
 
-    def __call__(self, story: Story) -> Optional[MetaFormat]:
+    def __call__(self, story: Story) -> MetaFormat | None:
         flavor = find_flavor(story, MetaFormat)
 
         if flavor is not None:
@@ -299,7 +299,7 @@ class MetaFormatMapper(Mapper[Optional[MetaFormat]]):
             return None
 
 
-class DataFormatMapper(Mapper[Optional[DataFormat]]):
+class DataFormatMapper(Mapper[DataFormat | None]):
     """
     Guesses the data format of stories.
     """
@@ -314,7 +314,7 @@ class DataFormatMapper(Mapper[Optional[DataFormat]]):
         b'PK\x07\x08',
     }
 
-    def __call__(self, story: Story) -> Optional[DataFormat]:
+    def __call__(self, story: Story) -> DataFormat | None:
         flavor = find_flavor(story, DataFormat)
 
         if flavor is not None:

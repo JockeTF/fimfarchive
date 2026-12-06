@@ -22,7 +22,7 @@ Stories for Fimfarchive.
 #
 
 
-from typing import TYPE_CHECKING, Any, Iterable, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, TypeVar
 
 from fimfarchive.exceptions import StorySourceError
 
@@ -48,9 +48,9 @@ class Story:
     def __init__(
             self,
             key: int,
-            fetcher: Optional[Fetcher] = None,
-            meta: Optional[dict[str, Any]] = None,
-            data: Optional[bytes] = None,
+            fetcher: Fetcher | None = None,
+            meta: dict[str, Any] | None = None,
+            data: bytes | None = None,
             flavors: Iterable[Flavor] = (),
             ) -> None:
         """

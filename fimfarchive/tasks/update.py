@@ -5,7 +5,7 @@ Update task.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,6 @@ Update task.
 import os
 import time
 from copy import deepcopy
-from typing import Optional
 
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.fetchers import Fetcher
@@ -76,8 +75,8 @@ class UpdateTask(SignalSender):
             self,
             fimfarchive: Fetcher,
             fimfiction: Fetcher,
-            selector: Optional[Selector] = None,
-            stamper: Optional[Stamper] = None,
+            selector: Selector | None = None,
+            stamper: Stamper | None = None,
             workdir: str = DEFAULT_WORKDIR,
             retries: int = DEFAULT_RETRIES,
             skips: int = DEFAULT_SKIPS,
@@ -136,7 +135,7 @@ class UpdateTask(SignalSender):
         directory = os.path.join(self.workdir, subdir)
         return StoryPathMapper(directory)
 
-    def fetch(self, fetcher: Fetcher, key: int) -> Optional[Story]:
+    def fetch(self, fetcher: Fetcher, key: int) -> Story | None:
         """
         Fetches a story unless invalid.
 
@@ -173,11 +172,7 @@ class UpdateTask(SignalSender):
         else:
             raise ValueError("Unsupported story flavor.")
 
-    def copy_archive_meta(
-            self,
-            old: Optional[Story],
-            new: Optional[Story],
-            ) -> None:
+    def copy_archive_meta(self, old: Story | None, new: Story | None) -> None:
         """
         Copies archive meta from old story to new.
 
@@ -199,7 +194,7 @@ class UpdateTask(SignalSender):
         except (InvalidStoryError, KeyError):
             return
 
-    def update(self, key: int) -> Optional[Story]:
+    def update(self, key: int) -> Story | None:
         """
         Updates the specified story.
 

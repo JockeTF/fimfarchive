@@ -22,7 +22,7 @@ Stampers for Fimfarchive.
 #
 
 
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 import arrow
 
@@ -113,7 +113,7 @@ class FlavorStamper(Stamper):
     Adds flavors to stories.
     """
 
-    def __init__(self, mapper: Callable[[Story], Optional[Flavor]]) -> None:
+    def __init__(self, mapper: Callable[[Story], Flavor | None]) -> None:
         """
         Constructor.
 
@@ -134,7 +134,7 @@ class PathStamper(Stamper):
     Adds archive paths to stories.
     """
 
-    def __init__(self, mapper: Callable[[Story], Optional[str]]) -> None:
+    def __init__(self, mapper: Callable[[Story], str | None]) -> None:
         """
         Constructor.
 

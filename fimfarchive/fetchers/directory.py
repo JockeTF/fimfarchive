@@ -25,7 +25,7 @@ Directory fetcher.
 import json
 from itertools import chain
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Optional, Sized
+from typing import Any, Iterable, Iterator, Sized
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
 from fimfarchive.flavors import Flavor
@@ -63,10 +63,10 @@ class DirectoryFetcher(Iterable[Story], Sized, Fetcher):
         """
         self.meta_path = get_path(meta_path)
         self.data_path = get_path(data_path)
-        self.length: Optional[int] = None
+        self.length: int | None = None
         self.flavors = frozenset(flavors)
 
-    def iter_path_keys(self, path: Optional[Path]) -> Iterator[int]:
+    def iter_path_keys(self, path: Path | None) -> Iterator[int]:
         """
         Yields all story keys found in the specified directory.
 

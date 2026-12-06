@@ -26,7 +26,7 @@ import json
 from json import JSONDecodeError
 from os import environ
 from pathlib import Path
-from typing import Any, ContextManager, Iterator, Optional, Type
+from typing import Any, ContextManager, Iterator, Type
 
 import pytest
 from importlib.resources import as_file, files
@@ -60,7 +60,7 @@ class Recorder(ContextManager['Recorder']):
         """
         self.original = Session.send
         self.responses: dict = dict()
-        self.walker: Optional[JayWalker] = None
+        self.walker: JayWalker | None = None
         self.path = path
 
     def __iter__(self) -> Iterator[dict[str, Any]]:

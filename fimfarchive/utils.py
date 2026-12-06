@@ -27,7 +27,7 @@ import shutil
 from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
-from typing import cast, Any, Callable, Iterator, Optional, Type, TypeVar
+from typing import cast, Any, Callable, Iterator, Type, TypeVar
 
 from tqdm import tqdm as _tqdm
 
@@ -207,7 +207,7 @@ def find_compressor() -> tuple[ByteFunc, ByteFunc]:
     return dummy, dummy
 
 
-def find_flavor(story: Story, flavor: Type[F]) -> Optional[F]:
+def find_flavor(story: Story, flavor: Type[F]) -> F | None:
     """
     Searches for a flavor of a specific type.
 
@@ -225,7 +225,7 @@ def find_flavor(story: Story, flavor: Type[F]) -> Optional[F]:
     return None
 
 
-def get_path(source: Path | str | None) -> Optional[Path]:
+def get_path(source: Path | str | None) -> Path | None:
     """
     Creates a path from an object, if one is supplied.
 
@@ -280,11 +280,7 @@ class ResourceLoader:
         self.package = package
         self.binary = binary
 
-    def __call__(
-            self,
-            name: str,
-            binary: Optional[bool] = None,
-            ) -> bytes | str:
+    def __call__(self, name: str, binary: bool | None = None) -> bytes | str:
         """
         Loads a package resource.
 

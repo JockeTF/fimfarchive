@@ -26,7 +26,7 @@ import json
 from abc import ABC, abstractmethod
 from collections import OrderedDict, defaultdict
 from copy import deepcopy
-from typing import Any, Iterator, Optional
+from typing import Any, Iterator
 from urllib.parse import urlencode
 
 from jsonapi_client import Filter, Session
@@ -314,8 +314,8 @@ class BulkRequester(Requester):
     """
     Requests stories in bulk.
     """
-    response: Optional[Document]
-    resources: dict[int, Optional[ResourceObject]]
+    response: Document | None
+    resources: dict[int, ResourceObject | None]
 
     def __init__(
             self,

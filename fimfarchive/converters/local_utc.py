@@ -5,7 +5,7 @@ Local timezone to UTC converter.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@ Local timezone to UTC converter.
 
 
 from copy import deepcopy
-from typing import Any, Optional
+from typing import Any
 
 import arrow
 
@@ -44,7 +44,7 @@ class DateNormalizer(JayWalker):
         else:
             self.walk(value)
 
-    def normalize(self, value: Any) -> Optional[str]:
+    def normalize(self, value: Any) -> str | None:
         """
         Normalizes a single date value.
         """
