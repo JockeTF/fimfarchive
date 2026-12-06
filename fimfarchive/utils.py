@@ -27,10 +27,7 @@ import shutil
 from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
-from typing import (
-    cast, Any, Callable, Iterator,
-    Optional, Type, TypeVar, Union,
-)
+from typing import cast, Any, Callable, Iterator, Optional, Type, TypeVar
 
 from tqdm import tqdm as _tqdm
 
@@ -228,7 +225,7 @@ def find_flavor(story: Story, flavor: Type[F]) -> Optional[F]:
     return None
 
 
-def get_path(source: Union[Path, str, None]) -> Optional[Path]:
+def get_path(source: Path | str | None) -> Optional[Path]:
     """
     Creates a path from an object, if one is supplied.
 
@@ -287,7 +284,7 @@ class ResourceLoader:
             self,
             name: str,
             binary: Optional[bool] = None,
-            ) -> Union[str, bytes]:
+            ) -> bytes | str:
         """
         Loads a package resource.
 

@@ -27,7 +27,7 @@ from abc import abstractmethod
 from html import unescape
 from io import BytesIO
 from pathlib import Path
-from typing import Generic, Optional, TypeVar, Union
+from typing import Generic, Optional, TypeVar
 from zipfile import ZipFile
 
 from arrow import api as arrow, Arrow
@@ -116,7 +116,7 @@ class StoryPathMapper(Mapper[Path]):
     Returns a key-based file path for a story.
     """
 
-    def __init__(self, directory: Union[Path, str]) -> None:
+    def __init__(self, directory: Path | str) -> None:
         """
         Constructor.
 
@@ -233,7 +233,7 @@ class StorySlugMapper(Mapper[str]):
 
         return 'data'
 
-    def generate(self, story: Story) -> dict[str, Union[int, str]]:
+    def generate(self, story: Story) -> dict[str, int | str]:
         """
         Returns the parts of a path.
 

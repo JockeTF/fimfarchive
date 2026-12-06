@@ -25,7 +25,7 @@ Directory fetcher.
 import json
 from itertools import chain
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Optional, Sized, Union
+from typing import Any, Iterable, Iterator, Optional, Sized
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
 from fimfarchive.flavors import Flavor
@@ -49,8 +49,8 @@ class DirectoryFetcher(Iterable[Story], Sized, Fetcher):
 
     def __init__(
             self,
-            meta_path: Union[Path, str, None] = None,
-            data_path: Union[Path, str, None] = None,
+            meta_path: Path | str | None = None,
+            data_path: Path | str | None = None,
             flavors: Iterable[Flavor] = tuple(),
             ) -> None:
         """

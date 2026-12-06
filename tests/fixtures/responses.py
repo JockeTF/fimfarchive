@@ -26,7 +26,7 @@ import json
 from json import JSONDecodeError
 from os import environ
 from pathlib import Path
-from typing import Any, ContextManager, Iterator, Optional, Union, Type
+from typing import Any, ContextManager, Iterator, Optional, Type
 
 import pytest
 from importlib.resources import as_file, files
@@ -172,7 +172,7 @@ class Responder(Mocker, ContextManager['Responder']):
 
 
 @pytest.fixture(scope='module')
-def responses(request: FixtureRequest) -> Iterator[Union[Recorder, Responder]]:
+def responses(request: FixtureRequest) -> Iterator[Recorder | Responder]:
     """
     Mocks or saves HTTP responses.
     """
@@ -181,7 +181,7 @@ def responses(request: FixtureRequest) -> Iterator[Union[Recorder, Responder]]:
     package = files(request.module.__package__)
     resource = package.joinpath(name)
 
-    context: Type[Union[Recorder, Responder]]
+    context: Type[Recorder | Responder]
 
     if real in ('1', 'true', 'yes'):
         context = Recorder

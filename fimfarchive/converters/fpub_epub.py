@@ -27,7 +27,6 @@ from pathlib import Path
 from shutil import rmtree
 from subprocess import DEVNULL, STDOUT, run
 from tempfile import mkdtemp
-from typing import Union
 
 from fimfarchive.flavors import DataFormat
 from fimfarchive.stories import Story
@@ -77,7 +76,7 @@ class FpubEpubConverter(Converter):
     Converts story data from FPUB to EPUB.
     """
 
-    def __init__(self, logdir: Union[Path, str, None] = None) -> None:
+    def __init__(self, logdir: Path | str | None = None) -> None:
         self.logdir = get_path(logdir)
 
         if self.logdir and not self.logdir.is_dir():

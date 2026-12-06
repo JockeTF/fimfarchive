@@ -23,7 +23,7 @@ Build task.
 
 
 from pathlib import Path
-from typing import Iterable, Iterator, Optional, Union
+from typing import Iterable, Iterator
 
 import arrow
 
@@ -40,9 +40,6 @@ __all__ = [
 ]
 
 
-PathArg = Union[Path, str]
-
-
 class BuildTask:
     """
     Build a new version of the archive.
@@ -50,10 +47,10 @@ class BuildTask:
 
     def __init__(
             self,
-            output: PathArg,
+            output: Path | str,
             upcoming: Iterable[Story],
-            previous: Optional[Fetcher] = None,
-            extras: Optional[PathArg] = None,
+            previous: Fetcher | None = None,
+            extras: Path | str | None = None,
             ) -> None:
         """
         Constructor.
@@ -71,7 +68,7 @@ class BuildTask:
         self.output = self.get_output(output)
         self.extras = self.get_extras(extras)
 
-    def get_output(self, directory: PathArg) -> Path:
+    def get_output(self, directory: Path | str) -> Path:
         """
         Returns the complete path for the new archive.
 
@@ -86,7 +83,7 @@ class BuildTask:
 
     def get_extras(
             self,
-            directory: Optional[PathArg]
+            directory: Path | str | None
             ) -> Iterator[tuple[str, bytes]]:
         """
         Yields extra archive data.
