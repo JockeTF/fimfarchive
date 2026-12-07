@@ -35,13 +35,12 @@ from jsonapi_client.exceptions import DocumentError
 from jsonapi_client.resourceobject import ResourceObject
 
 from fimfarchive import __version__ as version
-from fimfarchive.flavors import DataFormat, MetaFormat, MetaPurity, StorySource
-
 from fimfarchive.exceptions import (
     FimfarchiveError,
     InvalidStoryError,
     StorySourceError,
 )
+from fimfarchive.flavors import DataFormat, MetaFormat, MetaPurity, StorySource
 
 from .base import Fetcher
 

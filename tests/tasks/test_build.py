@@ -5,7 +5,7 @@ Build task tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2020  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -23,12 +23,12 @@ Build task tests.
 
 
 from pathlib import Path
-from unittest.mock import call, patch, MagicMock
+from unittest.mock import MagicMock, call, patch
 
 import arrow
 import pytest
 
-from fimfarchive.tasks import build, BuildTask
+from fimfarchive.tasks import BuildTask, build
 from fimfarchive.utils import AUTHOR_BLACKLIST
 
 from .conftest import DummyConverer, DummyFetcher

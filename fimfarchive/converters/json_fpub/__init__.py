@@ -25,14 +25,13 @@ JSON to FPUB converter for story data.
 import json
 from io import BytesIO
 from typing import Any, Iterator
-from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from jinja2 import Environment, PackageLoader
 
+from fimfarchive.fetchers.fimfiction2 import BetaFormatVerifier
 from fimfarchive.flavors import DataFormat, MetaFormat
 from fimfarchive.stories import Story
-
-from fimfarchive.fetchers.fimfiction2 import BetaFormatVerifier
 
 from ..base import Converter
 from ..local_utc import LocalUtcConverter

@@ -5,7 +5,7 @@ FPUB to EPUB converter tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2019  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -29,7 +29,7 @@ from unittest.mock import patch
 
 import pytest
 
-from fimfarchive.converters import fpub_epub, FpubEpubConverter
+from fimfarchive.converters import FpubEpubConverter, fpub_epub
 from fimfarchive.flavors import DataFormat
 
 

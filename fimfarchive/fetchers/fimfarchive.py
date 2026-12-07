@@ -27,13 +27,13 @@ import marshal
 import multiprocessing
 from io import BufferedReader
 from pathlib import Path
-from typing import cast, Any, Callable, IO, Iterable, Iterator, Mapping, Sized
-from zipfile import ZipFile, BadZipFile
+from typing import Any, Callable, IO, Iterable, Iterator, Mapping, Sized, cast
+from zipfile import BadZipFile, ZipFile
 
 from jmespath import compile as jmes
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
-from fimfarchive.flavors import StorySource, DataFormat, MetaPurity
+from fimfarchive.flavors import DataFormat, MetaPurity, StorySource
 from fimfarchive.stories import Story
 from fimfarchive.utils import find_compressor
 

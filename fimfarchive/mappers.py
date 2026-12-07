@@ -30,7 +30,8 @@ from pathlib import Path
 from typing import Generic, TypeVar
 from zipfile import ZipFile
 
-from arrow import api as arrow, Arrow
+from arrow import Arrow
+from arrow import api as arrow
 
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.flavors import DataFormat, MetaFormat

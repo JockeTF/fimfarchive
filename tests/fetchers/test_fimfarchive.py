@@ -25,14 +25,14 @@ Fimfarchive fetcher tests.
 import json
 from io import BytesIO
 from typing import Any
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 from zipfile import ZipFile
 
 import arrow
 import pytest
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
-from fimfarchive.fetchers import fimfarchive, Fetcher, FimfarchiveFetcher
+from fimfarchive.fetchers import Fetcher, FimfarchiveFetcher, fimfarchive
 from fimfarchive.stories import Story
 from fimfarchive.utils import JayWalker
 

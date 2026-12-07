@@ -30,7 +30,10 @@ import pytest
 from fimfarchive.flavors import DataFormat, MetaFormat, UpdateStatus
 from fimfarchive.mappers import StaticMapper
 from fimfarchive.stampers import (
-    Stamper, FlavorStamper, PathStamper, UpdateStamper,
+    FlavorStamper,
+    PathStamper,
+    Stamper,
+    UpdateStamper,
 )
 
 

@@ -5,7 +5,7 @@ Fimfiction APIv2 fetcher tests.
 
 #
 # Fimfarchive, preserves stories from Fimfiction.
-# Copyright (C) 2015  Joakim Soderlund
+# Copyright (C) 2026  Joakim Soderlund
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -30,7 +30,6 @@ import pytest
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.fetchers import Fimfiction2Fetcher
 from fimfarchive.utils import JayWalker
-
 from tests.fixtures.responses import Recorder
 
 

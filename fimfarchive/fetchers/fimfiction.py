@@ -25,7 +25,7 @@ Fimfiction fetcher.
 import requests
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
-from fimfarchive.flavors import StorySource, DataFormat, MetaFormat, MetaPurity
+from fimfarchive.flavors import DataFormat, MetaFormat, MetaPurity, StorySource
 
 from .base import Fetcher
 

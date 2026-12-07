@@ -26,11 +26,14 @@ import json
 from copy import deepcopy
 from pathlib import Path
 from typing import Callable, Iterable
-from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from fimfarchive import utils
 from fimfarchive.mappers import (
-    DataFormatMapper, StaticMapper, StoryPathMapper, StorySlugMapper,
+    DataFormatMapper,
+    StaticMapper,
+    StoryPathMapper,
+    StorySlugMapper,
 )
 from fimfarchive.stampers import FlavorStamper, PathStamper
 from fimfarchive.stories import Story

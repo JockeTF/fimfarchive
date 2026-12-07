@@ -32,8 +32,14 @@ import pytest
 from fimfarchive import utils
 from fimfarchive.flavors import DataFormat, MetaFormat, MetaPurity
 from fimfarchive.utils import (
-    find_flavor, get_path, is_blacklisted,
-    Empty, JayWalker, PersistedDict, sync, tqdm,
+    Empty,
+    JayWalker,
+    PersistedDict,
+    find_flavor,
+    get_path,
+    is_blacklisted,
+    sync,
+    tqdm,
 )
 
 

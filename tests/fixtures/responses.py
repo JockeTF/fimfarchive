@@ -23,15 +23,15 @@ Requests mocking fixture.
 
 
 import json
+from importlib.resources import as_file, files
 from json import JSONDecodeError
 from os import environ
 from pathlib import Path
 from typing import Any, ContextManager, Iterator, Type
 
 import pytest
-from importlib.resources import as_file, files
 from pytest import FixtureRequest
-from requests import Session, Response
+from requests import Response, Session
 from requests.sessions import PreparedRequest
 from requests_mock import Mocker
 

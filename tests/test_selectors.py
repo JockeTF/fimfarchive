@@ -22,10 +22,10 @@ Selector tests.
 #
 
 
-from unittest.mock import patch, Mock, PropertyMock
+from unittest.mock import Mock, PropertyMock, patch
 
-from arrow import Arrow
 import pytest
+from arrow import Arrow
 
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.fetchers import Fetcher

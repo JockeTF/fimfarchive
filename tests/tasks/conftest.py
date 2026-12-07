@@ -24,8 +24,8 @@ Common task fixtures.
 
 from copy import deepcopy
 
-from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.converters import Converter
+from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.fetchers import Fetcher
 from fimfarchive.stories import Story
 from fimfarchive.utils import Empty

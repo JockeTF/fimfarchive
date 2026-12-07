@@ -23,10 +23,11 @@ Directory fetcher tests.
 
 
 import json
-import pytest
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
+
+import pytest
 
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.fetchers import DirectoryFetcher

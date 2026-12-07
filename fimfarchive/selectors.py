@@ -31,6 +31,7 @@ from fimfarchive.flavors import Flavor, UpdateStatus
 from fimfarchive.mappers import StoryDateMapper
 from fimfarchive.stories import Story
 
+
 DateMapper = Callable[[Story], Arrow | None]
 
 

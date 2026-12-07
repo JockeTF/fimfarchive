@@ -27,12 +27,13 @@ import shutil
 from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
-from typing import cast, Any, Callable, Iterator, Type, TypeVar
+from typing import Any, Callable, Iterator, Type, TypeVar, cast
 
 from tqdm import tqdm as _tqdm
 
 from fimfarchive.flavors import Flavor
 from fimfarchive.stories import Story
+
 
 try:
     from os import sync

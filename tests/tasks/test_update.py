@@ -30,7 +30,10 @@ from fimfarchive.exceptions import StorySourceError
 from fimfarchive.flavors import DataFormat, StorySource, UpdateStatus
 from fimfarchive.selectors import RefetchSelector, UpdateSelector
 from fimfarchive.tasks.update import (
-    UpdateTask, SUCCESS_DELAY, SKIPPED_DELAY, FAILURE_DELAY,
+    FAILURE_DELAY,
+    SKIPPED_DELAY,
+    SUCCESS_DELAY,
+    UpdateTask,
 )
 
 from .conftest import DummyFetcher

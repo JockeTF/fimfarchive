@@ -23,13 +23,16 @@ Signal tests.
 
 
 from collections import OrderedDict
-from unittest.mock import patch, Mock
+from unittest.mock import Mock, patch
 
 import blinker
 import pytest
 
 from fimfarchive.signals import (
-    Signal, SignalBinder, SignalSender, SignalReceiver,
+    Signal,
+    SignalBinder,
+    SignalReceiver,
+    SignalSender,
 )
 
 

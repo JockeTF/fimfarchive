@@ -25,8 +25,8 @@ Update command tests.
 from textwrap import dedent
 from typing import Any
 
-from fimfarchive.flavors import Flavor, MetaPurity, UpdateStatus
 from fimfarchive.commands.update import StoryFormatter
+from fimfarchive.flavors import Flavor, MetaPurity, UpdateStatus
 
 
 class TestStoryFormatter:

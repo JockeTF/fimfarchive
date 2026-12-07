@@ -58,8 +58,26 @@ extend-exclude = ["fimfarchive/__init__.py"]
 line-length = 80
 
 [tool.ruff.lint]
-select = ["A", "E", "F", "N", "RUF", "T10", "W"]
-ignore = ["N801", "RUF012", "RUF022"]
+select = [
+    "A",
+    "E",
+    "F",
+    "I",
+    "N",
+    "RUF",
+    "T10",
+    "W",
+]
+ignore = [
+    "N801",
+    "RUF012",
+    "RUF022",
+]
+
+[tool.ruff.lint.isort]
+classes = ["IO"]
+lines-after-imports = 2
+split-on-trailing-comma = false
 
 [build-system]
 requires = ["hatchling"]

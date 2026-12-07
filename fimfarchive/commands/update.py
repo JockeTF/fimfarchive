@@ -34,10 +34,13 @@ import arrow
 from jmespath import compile as jmes
 
 from fimfarchive.fetchers import (
-    Fetcher, FimfarchiveFetcher, Fimfiction2Fetcher, FimfictionFetcher,
+    Fetcher,
+    FimfarchiveFetcher,
+    Fimfiction2Fetcher,
+    FimfictionFetcher,
 )
 from fimfarchive.flavors import UpdateStatus
-from fimfarchive.selectors import Selector, RefetchSelector, UpdateSelector
+from fimfarchive.selectors import RefetchSelector, Selector, UpdateSelector
 from fimfarchive.signals import SignalReceiver
 from fimfarchive.stories import Story
 from fimfarchive.tasks import UpdateTask

@@ -26,7 +26,7 @@ import os
 from io import BytesIO
 from pathlib import Path
 from typing import Any
-from unittest.mock import patch, MagicMock, PropertyMock
+from unittest.mock import MagicMock, PropertyMock, patch
 from zipfile import ZipFile
 
 import pytest
@@ -34,8 +34,12 @@ import pytest
 from fimfarchive.exceptions import InvalidStoryError
 from fimfarchive.flavors import DataFormat, MetaFormat
 from fimfarchive.mappers import (
-    DataFormatMapper, MetaFormatMapper, StaticMapper,
-    StoryDateMapper, StoryPathMapper, StorySlugMapper,
+    DataFormatMapper,
+    MetaFormatMapper,
+    StaticMapper,
+    StoryDateMapper,
+    StoryPathMapper,
+    StorySlugMapper,
 )
 from fimfarchive.stories import Story
 
