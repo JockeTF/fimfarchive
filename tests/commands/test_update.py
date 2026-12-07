@@ -29,7 +29,7 @@ from fimfarchive.flavors import Flavor, MetaPurity, UpdateStatus
 from fimfarchive.commands.update import StoryFormatter
 
 
-class TestStoryFormatter():
+class TestStoryFormatter:
     """
     StoryFormatter tests.
     """
@@ -76,14 +76,14 @@ class TestStoryFormatter():
         meta: dict[str, Any] = {
             'title': 'A',
             'author': {
-                'name': 'B'
+                'name': 'B',
             },
             'status': 'C',
             'words': 4,
             'likes': 3,
             'dislikes': 2,
             'chapters': [
-                1
+                1,
             ],
         }
 
@@ -113,7 +113,7 @@ class TestStoryFormatter():
         meta: dict[str, Any] = {
             'title': 'A',
             'author': {
-                'name': 'B'
+                'name': 'B',
             },
             'status': 'visible',
             'completion_status': 'C',
@@ -121,7 +121,7 @@ class TestStoryFormatter():
             'num_likes': 3,
             'num_dislikes': 2,
             'chapters': [
-                1
+                1,
             ],
         }
 

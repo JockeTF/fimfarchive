@@ -83,7 +83,7 @@ class BuildTask:
 
     def get_extras(
             self,
-            directory: Path | str | None
+            directory: Path | str | None,
             ) -> Iterator[tuple[str, bytes]]:
         """
         Yields extra archive data.

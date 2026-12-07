@@ -66,7 +66,7 @@ class TestFlavor:
         Tests custom flavor values.
         """
         class MyFlavor(Flavor):
-            A = (1)
+            A = (1,)
             B = (1, 2)
 
             def __init__(self, one, two=2):

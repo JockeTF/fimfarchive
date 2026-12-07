@@ -86,7 +86,7 @@ class TestUpdateSelector:
         """
         meta = {
             **story.meta,
-            'chapters': []
+            'chapters': [],
         }
 
         story = story.merge(meta=meta)

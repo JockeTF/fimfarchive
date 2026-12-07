@@ -308,7 +308,7 @@ class TestStorySlugMapper:
 
         return story.merge(
             meta=meta,
-            flavors=[DataFormat.EPUB]
+            flavors=[DataFormat.EPUB],
         )
 
     def test_mapping(self, mapper, story):

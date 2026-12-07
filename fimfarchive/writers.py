@@ -47,7 +47,7 @@ PathFunc = Callable[[Story], Path | str | None]
 PathSpec = Path | PathFunc | str | None
 
 
-class Writer():
+class Writer:
     """
     Abstract base class for story writers.
     """

@@ -65,7 +65,7 @@ class DummyFetcher(Fetcher):
             'conversions': 0,
             'author': {
                 'id': key,
-                'name': f'n{key}'
+                'name': f'n{key}',
             },
             'chapters': [
                 {'id': key},

@@ -90,7 +90,7 @@ class Recorder(ContextManager['Recorder']):
             self,
             session: Session,
             request: PreparedRequest,
-            **kwargs
+            **kwargs,
             ) -> Response:
         """
         Performs a request and records the response.

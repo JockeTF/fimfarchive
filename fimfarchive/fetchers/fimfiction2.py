@@ -736,7 +736,7 @@ class Fimfiction2Fetcher(Fetcher):
             chapters,
             indent=4,
             ensure_ascii=False,
-            sort_keys=True
+            sort_keys=True,
         )
 
         return data.encode()
