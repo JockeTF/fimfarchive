@@ -23,8 +23,9 @@ Alpha to beta converter for story meta.
 
 
 import json
+from collections.abc import Iterable, Iterator
 from copy import deepcopy
-from typing import Any, Iterable, Iterator
+from typing import Any
 from urllib.parse import quote_plus as urlquote
 
 import arrow

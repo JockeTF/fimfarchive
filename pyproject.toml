@@ -66,12 +66,14 @@ select = [
     "N",
     "RUF",
     "T10",
+    "UP",
     "W",
 ]
 ignore = [
     "N801",
     "RUF012",
     "RUF022",
+    "UP015",
 ]
 
 [tool.ruff.lint.isort]

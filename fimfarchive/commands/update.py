@@ -25,10 +25,11 @@ Update command.
 import os
 import traceback
 from argparse import ArgumentParser, Namespace
+from collections.abc import Iterable, Iterator
 from functools import partial
 from os.path import basename
 from pathlib import Path
-from typing import Any, Iterable, Iterator
+from typing import Any
 
 import arrow
 from jmespath import compile as jmes

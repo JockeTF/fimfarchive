@@ -22,7 +22,7 @@ Selectors for Fimfarchive.
 #
 
 
-from typing import Callable
+from collections.abc import Callable
 
 from arrow import Arrow
 

@@ -25,8 +25,9 @@ Fimfiction APIv2 fetcher.
 import json
 from abc import ABC, abstractmethod
 from collections import OrderedDict, defaultdict
+from collections.abc import Iterator
 from copy import deepcopy
-from typing import Any, Iterator
+from typing import Any
 from urllib.parse import urlencode
 
 from jsonapi_client import Filter, Session

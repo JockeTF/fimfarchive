@@ -23,8 +23,9 @@ JSON to FPUB converter for story data.
 
 
 import json
+from collections.abc import Iterator
 from io import BytesIO
-from typing import Any, Iterator
+from typing import Any
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from jinja2 import Environment, PackageLoader

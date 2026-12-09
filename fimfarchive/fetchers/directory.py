@@ -23,9 +23,10 @@ Directory fetcher.
 
 
 import json
+from collections.abc import Iterable, Iterator, Sized
 from itertools import chain
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Sized
+from typing import Any
 
 from fimfarchive.exceptions import InvalidStoryError, StorySourceError
 from fimfarchive.flavors import Flavor

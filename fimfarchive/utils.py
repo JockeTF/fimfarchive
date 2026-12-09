@@ -24,10 +24,11 @@ Various utilities.
 
 import json
 import shutil
+from collections.abc import Callable, Iterator
 from importlib import import_module
 from importlib.resources import files
 from pathlib import Path
-from typing import Any, Callable, Iterator, Type, TypeVar, cast
+from typing import Any, TypeVar, cast
 
 from tqdm import tqdm as _tqdm
 
@@ -208,7 +209,7 @@ def find_compressor() -> tuple[ByteFunc, ByteFunc]:
     return dummy, dummy
 
 
-def find_flavor(story: Story, flavor: Type[F]) -> F | None:
+def find_flavor(story: Story, flavor: type[F]) -> F | None:
     """
     Searches for a flavor of a specific type.
 

@@ -23,11 +23,13 @@ Requests mocking fixture.
 
 
 import json
+from collections.abc import Iterator
+from contextlib import AbstractContextManager
 from importlib.resources import as_file, files
 from json import JSONDecodeError
 from os import environ
 from pathlib import Path
-from typing import Any, ContextManager, Iterator, Type
+from typing import Any
 
 import pytest
 from pytest import FixtureRequest
@@ -46,7 +48,7 @@ __all__ = [
 NAMESPACE = 'responses'
 
 
-class Recorder(ContextManager['Recorder']):
+class Recorder(AbstractContextManager['Recorder']):
     """
     Records responses for mocking.
     """
@@ -140,7 +142,7 @@ class Recorder(ContextManager['Recorder']):
             json.dump(data, fobj, sort_keys=True, indent=4)
 
 
-class Responder(Mocker, ContextManager['Responder']):
+class Responder(Mocker, AbstractContextManager['Responder']):
     """
     Mocks previously recorded responses.
     """
@@ -181,7 +183,7 @@ def responses(request: FixtureRequest) -> Iterator[Recorder | Responder]:
     package = files(request.module.__package__)
     resource = package.joinpath(name)
 
-    context: Type[Recorder | Responder]
+    context: type[Recorder | Responder]
 
     if real in ('1', 'true', 'yes'):
         context = Recorder

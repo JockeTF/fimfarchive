@@ -22,8 +22,6 @@ Base fetcher.
 #
 
 
-from typing import FrozenSet
-
 from fimfarchive.flavors import Flavor
 from fimfarchive.stories import Story
 
@@ -40,7 +38,7 @@ class Fetcher:
     prefetch_meta = False
     prefetch_data = False
 
-    flavors: FrozenSet[Flavor] = frozenset()
+    flavors: frozenset[Flavor] = frozenset()
 
     def __enter__(self):
         """

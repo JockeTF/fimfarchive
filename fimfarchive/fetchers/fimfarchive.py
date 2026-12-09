@@ -25,9 +25,10 @@ Fimfarchive fetcher.
 import json
 import marshal
 import multiprocessing
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sized
 from io import BufferedReader
 from pathlib import Path
-from typing import Any, Callable, IO, Iterable, Iterator, Mapping, Sized, cast
+from typing import Any, IO, cast
 from zipfile import BadZipFile, ZipFile
 
 from jmespath import compile as jmes
@@ -189,7 +190,7 @@ class FimfarchiveFetcher(Iterable[Story], Sized, Fetcher):
         """
         try:
             self.archive = ZipFile(source)
-        except IOError as e:
+        except OSError as e:
             raise StorySourceError("Could not read from source.") from e
         except BadZipFile as e:
             raise StorySourceError("Source is not a valid ZIP-file.") from e

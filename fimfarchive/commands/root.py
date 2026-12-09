@@ -22,8 +22,6 @@ Root command.
 #
 
 
-from typing import Type
-
 from .base import Command
 from .build import BuildCommand
 from .update import UpdateCommand
@@ -38,7 +36,7 @@ class RootCommand(Command):
     """
     The main application command.
     """
-    commands: dict[str, Type[Command]] = {
+    commands: dict[str, type[Command]] = {
         'build': BuildCommand,
         'update': UpdateCommand,
     }

@@ -22,8 +22,8 @@ Build task.
 #
 
 
+from collections.abc import Iterable, Iterator
 from pathlib import Path
-from typing import Iterable, Iterator
 
 import arrow
 

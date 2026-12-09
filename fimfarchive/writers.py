@@ -23,9 +23,9 @@ Writers for Fimfarchive.
 
 
 import json
+from collections.abc import Callable, Iterable
 from copy import deepcopy
 from pathlib import Path
-from typing import Callable, Iterable
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from fimfarchive import utils

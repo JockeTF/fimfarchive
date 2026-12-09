@@ -23,9 +23,10 @@ JSON to FPUB converter tests.
 
 
 import json
+from collections.abc import Iterator
 from copy import deepcopy
 from io import BytesIO
-from typing import Any, Iterator
+from typing import Any
 from zipfile import ZipFile
 
 import pytest
